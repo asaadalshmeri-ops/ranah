@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنتجات - رنة</title>
+<meta name="description" content="المنتجات - رنة">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="icon" href="img/logo footer.png" type="image/png">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./img/logo headder.png" alt="شعار المتجر" class="logo-img">
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="ابحث عن منتجات، ماركات...">
+            <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="landing.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+            <li class="dropdown">
+                <a href="shop.html" class="dropbtn"><i class="fa-solid fa-mobile-screen-button"></i> المنتجات <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="sub-drop">
+                    <ul>
+                       <li><a href="smartphones.html"><i class="fa-solid fa-mobile-alt"></i> هواتف ذكية</a></li>
+                       <li><a href="tablets.html"><i class="fa-solid fa-tablet-alt"></i> تابلت</a></li>
+                       <li><a href="accessories.html"><i class="fa-solid fa-headphones"></i> إكسسوارات</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="offers.html"><i class="fa-solid fa-tags"></i> العروض اليومية</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset"></i> تواصل معنا</a></li>
+            <li><a href="aboutus.html"><i class="fa-solid fa-info-circle"></i> عنّا</a></li>
+        </ul>
+        <div class="user-actions">
+            <div class="user-dropdown">
+                <a href="javascript:void(0)" class="user-account" title="تسجيل الدخول">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="login-text">تسجيل الدخول</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <div class="user-sub-drop">
+                    <ul>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="register.html">ليس لديك حساب؟ سجل الأن</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cart-box">
+                <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+    </header>
+    <main class="page-placeholder">
+        <section class="hero-landing">
+            <div class="hero-background">
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-content-landing">
+                <h1 class="hero-title-landing">المنتجات - رنة</h1>
+                <p class="hero-subtitle-landing">يمكنك زيارة متجرنا لعرض جميع المنتجات.</p>
+                <a href="shop.html" class="btn-primary-landing">عرض المنتجات</a>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="./img/logo footer.png" alt="شعار المتجر" class="footer-logo">
+                <p class="footer-about">وجهتك الأولى لأحدث التقنيات والأجهزة الذكية في الجمهورية اليمنية.</p>
+            </div>
+            <div class="footer-col">
+                <h3>روابط مفيدة</h3>
+                <ul>
+                    <li><a href="landing.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المنتجات</a></li>
+                    <li><a href="offers.html">العروض اليومية</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

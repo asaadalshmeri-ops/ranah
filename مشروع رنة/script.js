@@ -13,13 +13,64 @@ import {
   onValue
 } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-database.js';
 
+function normalizeKey(value) {
+  return value
+    ? value
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/[.#$\[\]\/]/g, '')
+        .replace(/\s+/g, '_')
+    : 'product';
+}
+
+function normalizeArabicNumbers(value) {
+  const map = {
+    '٠': '0',
+    '١': '1',
+    '٢': '2',
+    '٣': '3',
+    '٤': '4',
+    '٥': '5',
+    '٦': '6',
+    '٧': '7',
+    '٨': '8',
+    '٩': '9'
+  };
+  return value.replace(/[٠-٩]/g, (digit) => map[digit]);
+}
+
+function extractPrice(value) {
+  if (!value) return 0;
+  const normalized = normalizeArabicNumbers(value);
+  const digits = normalized.replace(/[^\d.-]/g, '');
+  return Number(digits) || 0;
+}
+
 function showMessage(elementId, text, type = 'error', duration = 4000) {
-  const messageBox = document.getElementById(elementId);
-  if (!messageBox) return;
+  let messageBox = document.getElementById(elementId);
+  if (!messageBox) {
+    messageBox = document.createElement('div');
+    messageBox.id = elementId;
+    messageBox.style.position = 'fixed';
+    messageBox.style.top = '20px';
+    messageBox.style.left = '50%';
+    messageBox.style.transform = 'translateX(-50%)';
+    messageBox.style.zIndex = '9999';
+    messageBox.style.minWidth = '260px';
+    messageBox.style.padding = '12px 18px';
+    messageBox.style.borderRadius = '10px';
+    messageBox.style.textAlign = 'center';
+    messageBox.style.boxShadow = '0 12px 32px rgba(0,0,0,0.14)';
+    document.body.appendChild(messageBox);
+  }
+
   messageBox.innerText = text;
   messageBox.className = '';
   messageBox.classList.add(type === 'success' ? 'msg-success' : 'msg-error');
   messageBox.style.display = 'block';
+  messageBox.style.backgroundColor = type === 'success' ? '#2a8d5f' : '#c12f34';
+  messageBox.style.color = '#fff';
 
   clearTimeout(messageBox.hideTimeout);
   messageBox.hideTimeout = setTimeout(() => {
@@ -258,38 +309,51 @@ function renderProducts(products) {
   });
 }
 
-async function addToCart(productId) {
+async function addToCart(productId, fallbackData = null) {
   const user = auth.currentUser;
   if (!user) {
     showMessage('messageBox', 'يرجى تسجيل الدخول لإضافة المنتج إلى السلة.', 'error');
     return;
   }
 
-  const productSnapshot = await get(ref(db, `products/${productId}`));
-  if (!productSnapshot.exists()) {
+  let product = null;
+  let cartKey = productId;
+
+  if (productId) {
+    const productSnapshot = await get(ref(db, `products/${productId}`));
+    if (productSnapshot.exists()) {
+      product = productSnapshot.val();
+    }
+  }
+
+  if (!product && fallbackData) {
+    product = fallbackData;
+    cartKey = fallbackData.id || fallbackData.title;
+  }
+
+  if (!product) {
     showMessage('messageBox', 'المنتج غير متاح حالياً.', 'error');
     return;
   }
 
-  const product = productSnapshot.val();
-  const cartItemRef = ref(db, `carts/${user.uid}/${productId}`);
+  const key = normalizeKey(cartKey);
+  const cartItemRef = ref(db, `carts/${user.uid}/${key}`);
   const existingItem = await get(cartItemRef);
+  const nextQuantity = existingItem.exists() ? (existingItem.val().quantity || 0) + 1 : 1;
 
-  if (existingItem.exists()) {
-    await update(cartItemRef, {
-      quantity: (existingItem.val().quantity || 1) + 1,
-      updatedAt: Date.now()
-    });
-  } else {
-    await set(cartItemRef, {
-      title: product.title,
-      price: product.price,
-      image: product.image,
-      quantity: 1,
-      addedAt: Date.now()
-    });
+  const cartData = {
+    title: product.title,
+    price: product.price,
+    image: product.image,
+    quantity: nextQuantity,
+    updatedAt: Date.now()
+  };
+
+  if (!existingItem.exists()) {
+    cartData.addedAt = Date.now();
   }
 
+  await set(cartItemRef, cartData);
   showMessage('messageBox', 'تمت إضافة المنتج إلى السلة بنجاح.', 'success');
 }
 
@@ -333,12 +397,36 @@ function initPage() {
 
   if (shopGrid && dynamicProductPages.includes(currentPage)) {
     loadProducts();
+  }
+
+  if (document.querySelector('.buy-btn')) {
     document.addEventListener('click', (event) => {
       const buyButton = event.target.closest('.buy-btn');
       if (!buyButton) return;
       const card = buyButton.closest('.product-card');
       if (!card) return;
-      addToCart(card.dataset.productId);
+
+      const productId = card.dataset.productId;
+      let fallbackData = null;
+
+      if (!productId) {
+        const title = card.querySelector('h3')?.innerText?.trim();
+        const priceText = card.querySelector('.new-price-orange')?.innerText || '';
+        const image = card.querySelector('.product-img img')?.src || '';
+
+        if (!title) {
+          showMessage('messageBox', 'تعذر تحديد بيانات المنتج.', 'error');
+          return;
+        }
+
+        fallbackData = {
+          title,
+          price: extractPrice(priceText),
+          image
+        };
+      }
+
+      addToCart(productId, fallbackData);
     });
   }
 }
