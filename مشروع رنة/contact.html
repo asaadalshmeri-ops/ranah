@@ -1,0 +1,185 @@
+﻿
+<!-- /* ========================================================================= */
+                /* --- عبدالرحمن ردمان + مجدالدين المعمري  --- */
+/* ========================================================================= */ -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تواصل مع متجر رنة. نحن هنا للإجابة على استفساراتك وتقديم الدعم الفني اللازم.">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="icon" href="img/logo headder.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <title>تواصل معنا - متجر رنة</title>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        
+        <div class="logo">
+            <img src="./img/logo headder.png" alt="شعار المتجر" class="logo-img">
+        </div>
+
+        
+        <div class="search-bar">
+            <input type="text" placeholder="ابحث عن منتجات، ماركات...">
+            <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        
+        <ul class="nav-links">
+            <li><a href="landing.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+            <li class="dropdown">
+                <a href="shop.html" class="dropbtn"><i class="fa-solid fa-mobile-screen-button"></i> المنتجات <i class="fa-solid fa-chevron-down" style="font-size: 12px; margin-right: 5px;"></i></a>
+                <div class="sub-drop">
+                    <ul>
+                       <li><a href="smartphones.html"><i class="fa-solid fa-mobile-alt"></i> هواتف ذكية</a></li>
+						<li><a href="tablets.html"><i class="fa-solid fa-tablet-alt"></i> تابلت</a></li>
+                        <li><a href="accessories.html"><i class="fa-solid fa-headphones"></i> إكسسوارات</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="offers.html"><i class="fa-solid fa-tags"></i> العروض اليومية</a></li>
+            <li><a href="contact.html" class="active"><i class="fa-solid fa-headset"></i> تواصل معنا</a></li>
+            <li><a href="aboutus.html"><i class="fa-solid fa-info-circle"></i> عنّا</a></li>
+        </ul>
+        
+        
+        <div class="user-actions">
+            
+            <div class="user-dropdown">
+                <a href="javascript:void(0)" class="user-account" title="تسجيل الدخول">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="login-text">تسجيل الدخول</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 12px; margin-right: 5px;"></i>
+                </a>
+                <div class="user-sub-drop">
+                    <ul>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="register.html">ليس لديك حساب؟ سجل الأن</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="cart-box">
+                <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container contact-page">
+    <div class="contact-header">
+        <h1>تواصل معنا</h1>
+        <p>نحن هنا لمساعدتك والإجابة على جميع استفساراتك.</p>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="contact-form-container">
+            <h2>أرسل رسالة</h2>
+            <form action="#" class="contact-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك هنا" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="example@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">الموضوع</label>
+                    <input type="text" id="subject" placeholder="موضوع رسالتك" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> إرسال الرسالة</button>
+            </form>
+        </div>
+
+        <div class="contact-info-cards">
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <h3>اتصل بنا</h3>
+                <p>٦٦٦ ٥٥٥ ٩٦٧+</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-envelope"></i>
+                <h3>راسلنا</h3>
+                <p>support@rannah.com</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>موقعنا</h3>
+                <p>اليمن، صنعاء - شارع القصر</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>أوقات العمل</h3>
+                <p>السبت - الخميس: 9 ص - 10 م</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        
+        <div class="footer-col">
+            <img src="./img/logo footer.png" alt="شعار المتجر" class="footer-logo">
+            <p class="footer-about">وجهتك الأولى لأحدث التقنيات والأجهزة الذكية في الجمهورية اليمنية. نحن نضمن لك الجودة، الضمان، وأفضل خدمة ما بعد البيع.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+            </div>
+        </div>
+
+        
+        <div class="footer-col">
+            <h3>روابط سريعة</h3>
+            <ul>
+                <li><a href="landing.html">الرئيسية</a></li>
+                <li><a href="shop.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض اليومية</a></li>
+                <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+        </div>
+
+        
+        <div class="footer-col">
+            <h3>الدعم الفني</h3>
+            <ul>
+                <li><a href="contact.html">مركز المساعدة</a></li>
+                <li><a href="track-order.html">تتبع طلبك</a></li>
+                <li><a href="payment-methods.html">طرق الدفع</a></li>
+                <li><a href="returns-exchanges.html">الاستبدال والاسترجاع</a></li>
+            </ul>
+        </div>
+
+        
+        <div class="footer-col">
+            <h3>تواصل معنا</h3>
+            <ul class="contact-info">
+                <li><i class="fa-solid fa-location-dot"></i> اليمن، صنعاء - شارع القصر</li>
+                <li><i class="fa-solid fa-phone"></i> ٦٦٦ ٥٥٥ ٩٦٧+</li>
+                <li><i class="fa-solid fa-envelope"></i> support@rannah.com</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة &copy; 2026 متجر رنة</p>
+    </div>
+</footer>
+
+    <script type="module" src="script.js"></script>

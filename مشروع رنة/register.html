@@ -1,0 +1,69 @@
+﻿
+<!-- /* ========================================================================= */
+                /* --- اسعد الشميري --- */
+/* ========================================================================= */ -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل | المتجر</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="icon" href="img/logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="login-box">
+        <form id="registerForm" novalidate>
+            <h2>سجل الآن</h2>
+
+            <div id="messageBox"></div>
+
+            <div class="field">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="registerEmail" placeholder="example@mail.com">
+            </div>
+
+            <div class="field">
+                <label>كلمة المرور</label>
+                <input type="password" id="registerPass" placeholder="****">
+                <i class="far fa-eye toggle-password" id="registerEye"></i>
+            </div>
+
+            <div class="field">
+                <label>المدينة</label>
+                <select id="citySelect">
+                    <option value="">اختر المدينة</option>
+                    <option value="صنعاء">صنعاء</option>
+                    <option value="الحديده">الحديده</option>
+                    <option value="تعز">تعز</option>
+                    <option value="عدن">عدن</option>
+                    <option value="حضرموت"> حضرموت</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>اختر الفرع</label>
+                <select id="branchSelect">
+                    <option value="">اختر الفرع</option>
+                    <option value="فرع صنعاء">فرع صنعاء</option>
+                    <option value="فرع الحديده">فرع الحديده</option>
+                    <option value="فرع تعز">فرع تعز</option>
+                    <option value="فرع عدن">فرع عدن</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn" id="registerBtn">إنشاء الحساب</button>
+
+            <div class="footer-links">
+                لديك حساب؟ <a href="login.html">سجل الدخول</a>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
+
